@@ -120,6 +120,13 @@ h3 { font-size: 1.05rem; line-height: 1.4; letter-spacing: -.01em; }
 .focus h3 { margin-block: .35rem .25rem; font-size: .98rem; }
 .focus p { color: var(--muted); font-size: .88rem; }
 
+.about { display: grid; grid-template-columns: 13rem 1fr; gap: 1rem 2.5rem; align-items: start; }
+.about .focus { grid-column: 1 / -1; }
+.photo { margin: 0; grid-row: span 1; }
+.photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid rgb(139 92 246 / .5); border-radius: var(--radius); box-shadow: 0 0 28px rgb(139 92 246 / .18); }
+.photo figcaption { margin-top: .5rem; color: var(--muted); font: 400 .72rem var(--mono); }
+.about .lead { align-self: center; }
+
 /* Filters */
 .filters { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.75rem; }
 .filters button { padding: .2rem .8rem; background: none; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font: 400 .78rem/1.6 var(--mono); transition: .15s; }
@@ -192,6 +199,8 @@ code { font: .86em var(--mono); color: var(--text); overflow-wrap: anywhere; }
   html:not(.js) nav { flex-wrap: wrap; }
   html:not(.js) .bar-inner { flex-wrap: wrap; }
   .cards, .focus { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; }
+  .photo { max-width: 11rem; }
   .stack { grid-template-columns: 1fr; gap: .5rem; }
   .stack ul { margin-bottom: 1rem; }
   .ranks li { grid-template-columns: 1fr auto; }
