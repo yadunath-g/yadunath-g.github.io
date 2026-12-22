@@ -18,7 +18,12 @@
   <meta property="og:locale" content="en_IN">
   <meta property="profile:first_name" content="Yadunath">
   <meta property="profile:last_name" content="G">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://yadunath-g.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yadunath G in a terminal window: AI engineering, application security and embedded systems.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://yadunath-g.github.io/og-image.png">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313151a'/%3E%3Crect x='8' y='21' width='16' height='4' fill='%23a78bfa'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,32 +84,29 @@
       <div class="hero-copy">
         <p class="eyebrow">Kerala, India · Final-year BCA Honours</p>
         <h1 id="name">Yadunath G</h1>
-        <p class="pitch">
-          <span>I build terminal AI systems, edge-ML security models and autonomous robotics firmware.</span>
-          <span class="muted">Focused on web and API pentesting, backend and systems programming.</span>
-        </p>
+        <p class="pitch">Systems and backend developer. I care about constraints, failure modes and clean interfaces.<br><span class="muted">Focused on web and API pentesting, backend and systems programming.</span></p>
         <div class="actions">
           <a class="button primary" href="#work">See my work</a>
           <a class="button" href="https://github.com/yadunath-g" rel="me noopener">GitHub</a>
           <a class="button" href="https://www.linkedin.com/in/yadunath-g/" rel="me noopener">LinkedIn</a>
         </div>
-        <p class="status"><span aria-hidden="true">$</span> Goes by Yadu. Night owl, terminal-first, on Zorin OS.</p>
       </div>
 
-      <div class="term" id="term">
+      <div class="term" id="term" role="region" aria-label="Interactive terminal (optional)">
         <p class="term-bar"><i></i><i></i><i></i><span>yadu@zorin: ~</span></p>
-        <div class="term-out" id="term-out" role="log" aria-live="polite" tabindex="0" aria-label="Terminal output"></div>
+        <p class="sr-only" id="term-note">Optional interactive terminal. All of this information is also in the sections below. Type help to list commands. Tab completes a command when there is one match; otherwise it moves focus on.</p>
+        <div class="term-out" id="term-out" role="log" aria-label="Terminal output" tabindex="0"></div>
         <form class="term-form" id="term-form" autocomplete="off">
-          <label for="term-in" class="prompt">$</label>
-          <input id="term-in" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="type help, or tap a command">
+          <span class="prompt" aria-hidden="true">$</span>
+          <input id="term-in" type="text" aria-label="Terminal command" aria-describedby="term-note" enterkeyhint="go" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="type help, or tap a command">
         </form>
-        <div class="chips" aria-label="Terminal shortcuts">
-          <button type="button" data-cmd="help">help</button>
-          <button type="button" data-cmd="whoami">whoami</button>
-          <button type="button" data-cmd="ls">ls</button>
-          <button type="button" data-cmd="skills">skills</button>
-          <button type="button" data-cmd="ranks">ranks</button>
-          <button type="button" data-cmd="links">links</button>
+        <div class="chips" role="group" aria-label="Run a command">
+          <button type="button" data-cmd="help" aria-label="Run command: help">help</button>
+          <button type="button" data-cmd="whoami" aria-label="Run command: whoami">whoami</button>
+          <button type="button" data-cmd="ls" aria-label="Run command: ls">ls</button>
+          <button type="button" data-cmd="skills" aria-label="Run command: skills">skills</button>
+          <button type="button" data-cmd="ranks" aria-label="Run command: ranks">ranks</button>
+          <button type="button" data-cmd="links" aria-label="Run command: links">links</button>
         </div>
       </div>
     </section>
@@ -154,6 +156,7 @@
           <h3>TARV</h3>
           <p>Tri-Mode Autonomous Robotic Vehicle on Arduino Uno: Bluetooth teleoperation, servo-assisted ultrasonic obstacle avoidance with median signal filtering, and IR line following.</p>
           <ul class="tags" aria-label="Technologies"><li>Arduino Uno</li><li>Bluetooth</li><li>Ultrasonic</li><li>IR</li></ul>
+          <p class="source" style="color:var(--muted);transform:none">College hardware build · Perception &amp; firmware</p>
         </article>
       </div>
       <p class="empty" id="empty" hidden>Nothing in this category yet.</p>
@@ -199,7 +202,6 @@
         <div class="actions">
           <a class="button primary" href="https://www.linkedin.com/in/yadunath-g/" rel="me noopener">Message on LinkedIn</a>
           <a class="button" href="https://github.com/yadunath-g" rel="me noopener">View GitHub</a>
-          <button class="button copy" type="button" data-copy="https://yadunath-g.github.io/">Copy site link</button>
         </div>
       </div>
     </section>
@@ -213,8 +215,6 @@
       <a href="#top">Top ↑</a>
     </p>
   </footer>
-
-  <p class="toast" id="toast" role="status" aria-live="polite"></p>
   <script src="script.js" defer></script>
 </body>
 </html>

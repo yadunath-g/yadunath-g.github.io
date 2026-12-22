@@ -44,14 +44,6 @@
     empty.hidden = shown > 0;
   }));
 
-  /* Toast + copy */
-  const toast = $('#toast'); let tt;
-  const say = msg => { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 1800); };
-  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); say('Link copied'); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1800); }
-    catch { say(b.dataset.copy); }
-  }));
-
   /* Interactive terminal */
   const out = $('#term-out'), form = $('#term-form'), input = $('#term-in');
   const L = (t, cls) => ({ t, cls });
@@ -64,15 +56,16 @@
     help: () => ['commands:', '  whoami    who I am', '  ls        list projects', '  cat <p>   read a project (e.g. cat tarv)', '  skills    core stack', '  ranks     internship rankings', '  edu       education', '  links     GitHub and LinkedIn', '  open <x>  github | linkedin', '  clear     clear screen', 'tip: up/down for history, tab to complete.'],
     whoami: () => ['Yadunath G (Yadu)', 'Final-year BCA Honours, St. Mary\'s College, Puthanangadi (University of Calicut), Kerala, India.', 'Web & API pentesting, backend, systems programming, AI engineering.'],
     ls: () => ['hermione-ai/   botnet-detection/   tarv/', 'try: cat hermione-ai'],
-    skills: () => ['languages  Python, C, C++, Java, JavaScript, PHP, SQL, Bash', 'systems    Linux (Zorin OS), Docker, Git, PostgreSQL, Prisma', 'ai/embed   Ollama, Groq API, Scikit-learn, Quantized Inference, ESP32, Arduino'],
-    ranks: () => ['IPSR Solutions Ltd — 120-hour internship, Apr 7 – May 21, 2026', 'Rank 1  Network Design & Implementation          100%', 'Rank 3  DEFENDX Live Ransomware Simulation       96%', 'Rank 4  Cloud Shift Infrastructure                93%'],
+    skills: () => ['languages: Python, C, C++, Java, JavaScript, PHP, SQL, Bash', 'systems: Linux (Zorin OS), Docker, Git, PostgreSQL, Prisma', 'ai/embedded: Ollama, Groq API, Scikit-learn, Quantized Inference, ESP32, Arduino'],
+    ranks: () => ['IPSR Solutions Ltd, 120-hour internship', 'Apr 7 – May 21, 2026', '', 'Rank 1 · Network Design & Implementation (100%)', 'Rank 3 · DEFENDX Live Ransomware Simulation (96%)', 'Rank 4 · Cloud Shift Infrastructure (93%)'],
     edu: () => ['BCA Honours, 2024 – Present', 'St. Mary\'s College, Puthanangadi · University of Calicut'],
-    links: () => ['github    https://github.com/yadunath-g', 'linkedin  https://www.linkedin.com/in/yadunath-g/']
+    links: () => ['github: https://github.com/yadunath-g', 'linkedin: https://www.linkedin.com/in/yadunath-g/']
   };
   const names = [...Object.keys(cmds), 'cat', 'open', 'clear'];
   const add = (text, cls) => { const p = document.createElement('p'); if (cls) p.className = cls; p.textContent = text; out.appendChild(p); return p; };
   const run = raw => {
     const line = raw.trim(); if (!line) return;
+    if (matchMedia('(max-width: 720px)').matches) out.textContent = '';   // phones: one result at a time, page scrolls normally
     add(line, 'cmd');
     const [c, ...rest] = line.split(/\s+/); const arg = rest.join(' ').toLowerCase();
     if (c === 'clear') { out.textContent = ''; return; }
@@ -82,22 +75,22 @@
     } else if (c === 'open') {
       const u = { github: 'https://github.com/yadunath-g', linkedin: 'https://www.linkedin.com/in/yadunath-g/' }[arg];
       if (u) { add('opening ' + u, 'hl'); window.open(u, '_blank', 'noopener'); } else add('usage: open github | linkedin', 'err');
-    } else if (cmds[c]) cmds[c]().forEach((t, i) => add(t, i === 0 && c !== 'links' ? 'hl' : ''));
+    } else if (cmds[c]) cmds[c]().forEach((t, i) => add(t, i === 0 && !['links','skills'].includes(c) ? 'hl' : ''));
     else add(`command not found: ${c}. try help`, 'err');
-    out.scrollTop = out.scrollHeight;
+    if (!matchMedia('(max-width: 720px)').matches) out.scrollTop = out.scrollHeight;
   };
   const hist = []; let hi = 0;
-  form.addEventListener('submit', e => { e.preventDefault(); const v = input.value; if (v.trim()) { hist.push(v); hi = hist.length; } run(v); input.value = ''; out.scrollTop = out.scrollHeight; });
+  form.addEventListener('submit', e => { e.preventDefault(); const v = input.value; if (v.trim()) { hist.push(v); hi = hist.length; } run(v); input.value = ''; });
   input.addEventListener('keydown', e => {
     if (e.key === 'ArrowUp' && hist.length) { e.preventDefault(); hi = Math.max(0, hi - 1); input.value = hist[hi]; }
     else if (e.key === 'ArrowDown') { e.preventDefault(); hi = Math.min(hist.length, hi + 1); input.value = hist[hi] || ''; }
-    else if (e.key === 'Tab') {
-      e.preventDefault(); const v = input.value.trim().toLowerCase();
+    else if (e.key === 'Tab' && !e.shiftKey) {
+      const v = input.value.trim().toLowerCase(); if (!v) return;          // empty: let Tab move focus on
       const m = v.startsWith('cat ') ? Object.keys(projects).filter(k => k.startsWith(v.slice(4))).map(k => 'cat ' + k) : names.filter(n => n.startsWith(v));
-      if (m.length === 1) input.value = m[0];
+      if (m.length === 1 && m[0] !== v) { e.preventDefault(); input.value = m[0]; }   // otherwise Tab behaves normally
     }
   });
   $$('.chips button').forEach(b => b.addEventListener('click', () => { run(b.dataset.cmd); }));
-  run('whoami'); run('help');
+  run('whoami'); add('type help, or use the buttons below', 'hint');
   out.scrollTop = 0;
 })();
